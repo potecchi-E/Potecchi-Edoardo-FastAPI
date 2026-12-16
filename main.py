@@ -46,3 +46,10 @@ def gioca_post(colpo: Colpo):
     if colpo.parola == "ping":
         return {"risposta": "pong"}
     return {"risposta": "Non ho capito: scrivi ping"}
+
+# 6. la previsione: riceve un appartamento e restituisce il canone stimato dal modello
+@app.post("/previsione")
+def previsione(appartamento: Appartamento):
+    dati = pd.DataFrame([appartamento.model_dump()])
+    canone = modello.predict(dati)[0]
+    return {"canone_mensile": round(float(canone))}
